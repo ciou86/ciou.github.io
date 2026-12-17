@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新手社工養成計畫</title>
+<meta name="claude:search" content="互動式網頁遊戲，讓民眾用手機扮演新手社工，在六個工作情境中做選擇，為角色加上裝備，最後選擇導師並取得個人社工形象卡。內含社工城市地圖，可讀四位社工人的故事與影片。風格為簡潔的角色養成體驗，類似性格測驗或角色創造遊戲。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
+<style>
+:root{--bg:#E8EEEF;--ink:#1D2B33;--soft:#52646E;--card:#F7FAFA;--line:#C3D0D4;--L:#E9A23B;--A:#D9534F;--C:#2F8F7B;--I:#4A6FA5;--R:#7A5C9E;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121C21;--ink:#E6EEF0;--soft:#9DB0B8;--card:#1B2A31;--line:#2F434C}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:24px 20px 48px}
+h1,h2,h3{font-family:"Noto Serif TC",serif}
+h1,h2{font-weight:900;line-height:1.3;margin:0}
+h1{font-size:2.1rem}
+.screen{display:none}.screen.on{display:block}
+.lead{color:var(--soft);margin:12px 0 22px}
+.lbl{display:block;color:var(--soft);margin:0 0 8px}
+input[type=text]{width:100%;font:inherit;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:20px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.seg{display:flex;gap:8px;margin-bottom:20px}
+.seg button{flex:1;padding:12px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.cardout{margin-top:14px;text-align:center}.cardout img{width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid rgba(128,128,128,.3);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.go{width:100%;margin-top:12px;padding:15px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:1rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--I);outline-offset:2px}
+.path{display:flex;gap:6px;margin-bottom:14px}
+.path i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.path i.d{background:var(--C)}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.hero .char{width:140px;flex:none}
+.stage{color:var(--soft);font-size:.9rem}
+h2{font-size:1.3rem}
+.scene{background:var(--card);border-left:5px solid var(--I);border-radius:0 12px 12px 0;padding:12px 16px;margin-bottom:16px}
+.scene p{margin:0}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);transition:transform .15s,border-color .15s}
+.opt:active{transform:scale(.98);border-color:var(--C)}
+.after{background:var(--card);border-radius:12px;padding:16px;border:1.5px dashed var(--line)}
+.gain{display:block;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--bg);font-weight:700}
+.reveal{text-align:center}
+.reveal .char{width:100%;max-width:230px;margin:0 auto 4px;display:block}
+.badge{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+.badge .char{width:100%;max-width:250px;display:block;margin:0 auto}
+.badge .who{color:var(--soft);font-size:.95rem}
+.badge h2{font-size:1.9rem;margin:6px 0 4px}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.tags span{padding:3px 12px;border-radius:99px;font-size:.85rem;color:#fff;font-weight:500}
+.quote{font-family:"Noto Serif TC",serif;font-weight:600;margin:16px 0 0;padding-top:16px;border-top:1px dashed var(--line)}
+.sec{margin-top:24px}
+.sec h3{margin:0 0 6px;font-size:1.05rem}
+.sec p{margin:0;color:var(--soft)}
+.log{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.log li{margin:0 0 12px;padding-left:12px;position:relative;font-size:.92rem}
+.log li:before{content:"";position:absolute;left:-21px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.log small{display:block;color:var(--soft)}
+.bars div{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.9rem}
+.bars b{width:3.5em;font-weight:500}
+.bars s{display:block;height:9px;border-radius:5px;text-decoration:none}
+.again{background:none;border:1.5px solid var(--ink);color:var(--ink);margin-top:24px}
+.au{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}.au small{color:var(--soft)}.au h3{margin:4px 0 8px;font-size:1.05rem}.au a{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:.9rem}.au.rec{border:2.5px solid var(--C)}
+.au p{margin:2px 0 4px;color:var(--soft);font-size:.92rem}.au a{margin-top:8px}
+.pin{cursor:pointer}.pin:focus-visible{outline:none}.pin:focus-visible circle:first-of-type{stroke:var(--ink);stroke-width:3}
+.ml{list-style:none;margin:0 0 10px;padding:0}.ml li{background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:.93rem}.ml small{color:var(--soft);display:block}
+.mrow{display:flex;gap:8px}.mrow input{margin:0}.mrow button{flex:none;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+.note{font-size:.82rem;color:var(--soft);margin:8px 0 0}
+.au button.pick{margin:8px 0 0 8px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--ink);background:none;font-weight:700}
+.back{background:none;border:0;padding:6px 0;margin-bottom:6px;font-weight:700;color:var(--ink)}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.2);opacity:1;filter:drop-shadow(0 0 8px #F2B84B)}100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen on" id="s0">
+  <h1>新手社工<br>養成計畫</h1>
+  <p class="lead">先創造出屬於你的新手社工。展場共有四區:報到、社工的一天、導師殿堂、形象卡與留言。每一次選擇,都會替 TA 加上一件專屬裝備:可能是隨身物件、眼神的變化,也可能是站姿的轉變。</p>
+  <span class="lbl">角色的外型</span>
+  <div class="seg" id="seg"></div>
+  <label for="nm" class="lbl">替 TA 取個暱稱</label>
+  <input type="text" id="nm" maxlength="8" placeholder="輸入暱稱(可留空)" autocomplete="off">
+  <button class="go" id="make">讓 TA 登場</button>
+  <button class="go again" id="toAu">先逛逛:社工城市地圖</button>
+</section>
+<section class="screen reveal" id="s1">
+  <div id="rv"></div>
+  <h2 id="rvT"></h2>
+  <p class="lead">TA 現在還空空的,什麼裝備都沒有。接下來的每個選擇,都會讓 TA 變得不一樣。</p>
+  <button class="go" id="begin">開始養成</button>
+</section>
+<section class="screen" id="s2">
+  <div class="path" id="path"></div>
+  <div class="hero"><div id="cw"></div><div><div class="stage" id="stage"></div><h2 id="t"></h2></div></div>
+  <div class="scene"><p id="q"></p></div>
+  <div id="opts"></div>
+  <div class="after" id="after" hidden><b>後來……</b><div id="afterX"></div><span class="gain" id="gain"></span><p class="note" id="hint"></p><button class="go" id="next"></button></div>
+</section>
+<section class="screen" id="s3"></section>
+<section class="screen reveal" id="s6"></section>
+<section class="screen" id="s5"></section>
+<section class="screen" id="s4"><button class="back" id="auBack0">← 返回</button><h2>社工城市地圖</h2><p class="lead">四種社工領域,四個街區。點選地點,認識那裡的社工人,讀他們的故事,也留下你想說的話。</p><div id="mapBox"></div><div id="dist" style="margin-top:14px"></div><button class="go again" id="auBack">返回</button></section>
+</main>
+<script>
+const COL={L:'#E9A23B',A:'#D9534F',C:'#2F8F7B',I:'#4A6FA5',R:'#7A5C9E'};
+const D={L:{n:'傾聽',c:'var(--L)',noun:'暖燈',adj:'安靜的',ic:'🏮',
+  d:'你養成了讓人「被看見」的本事。你懂得留白、等待,讓關係慢慢長出信任,許多人是因為你才敢開口。',
+  sup:'「她很會聽,而且聽得出沒說出口的話。」',tip:'陪伴別人時也要替自己留一盞燈,記得定期充電。'},
+ A:{n:'行動',c:'var(--A)',noun:'火炬',adj:'不退縮的',ic:'🔥',
+  d:'你養成了遇到卡關就想「做點什麼」的勇氣。你願意替沒有聲音的人發聲,把個別的困境推進成制度的改變。',
+  sup:'「他總是第一個站出來,也常是最晚下班的人。」',tip:'火炬燒得旺,也需要換手。學會分工,倡議才走得遠。'},
+ C:{n:'連結',c:'var(--C)',noun:'織網者',adj:'愛串聯的',ic:'🧵',
+  d:'你養成了「我不用一個人扛」的智慧。你擅長把資源、夥伴與社區接在一起,織出一張接得住人的網。',
+  sup:'「只要有人需要,她總知道該找誰。」',tip:'別把所有的線都握在自己手裡,讓網自己也能撐起來。'},
+ I:{n:'洞察',c:'var(--I)',noun:'羅盤',adj:'看得遠的',ic:'🧭',
+  d:'你養成了在紛亂中找脈絡的眼光。你會問「為什麼」,從一個故事看見背後的結構,替服務找到對的方向。',
+  sup:'「他把複雜的事講得很清楚,大家才知道從哪裡下手。」',tip:'分析之外,也記得停下來感受,有時候答案就在情緒裡。'},
+ R:{n:'守則',c:'var(--R)',noun:'定錨',adj:'有原則的',ic:'⚓',
+  d:'你養成了讓人安心的穩定感。你相信流程、倫理與原則,在混亂與壓力中,你是團隊和服務對象最可靠的定錨。',
+  sup:'「她做事有條有理,交給她,大家都放心。」',tip:'規則是工具不是牢籠,偶爾也給自己和現場一點彈性。'}};
+const EQ=[
+ {t:'眼神',L:'溫柔彎彎的眼睛',A:'炯炯有神的堅定眼神',C:'明亮好奇的大眼睛',I:'冷靜專注的眼神',R:'沉穩平視的眼神'},
+ {t:'背袋',L:'柔軟托特包',A:'運動後背包',C:'貼滿徽章的帆布袋',I:'沉穩公事包',R:'整齊的檔案手提箱'},
+ {t:'姿勢',L:'微微前傾、雙手交握',A:'大步站穩、舉起拳頭',C:'張開雙臂迎接',I:'手托下巴思考',R:'抬頭挺胸站直'},
+ {t:'手持物',L:'熱茶保溫瓶',A:'擴音器',C:'手機通訊錄',I:'觀察筆記本',R:'工作手冊'},
+ {t:'配件',L:'暖色圍巾',A:'紅色頭帶',C:'綠色蝴蝶結',I:'細框眼鏡',R:'工作證掛繩'},
+ {t:'鞋子',L:'柔軟布鞋',A:'輕快運動鞋',C:'彩色帆布鞋',I:'俐落皮鞋',R:'端正黑皮鞋'},
+ {t:'胸章與光暈',L:'暖燈徽章',A:'火炬徽章',C:'織網徽章',I:'羅盤徽章',R:'定錨徽章'}];
+const Q=[
+ {st:'出發前・自我介紹',t:'想成為怎樣的社工?',q:'想像自己即將成為社工,下面哪一句最像你?',o:[
+  ['溫暖型:我習慣先關心人的感受','L','你的第一個念頭,是讓人感覺被接住。'],
+  ['熱血型:看到不公平,我就想動起來','A','你心裡那團火,正等著遇到值得的事。'],
+  ['親和型:我喜歡認識人,也愛把人連在一起','C','你的人緣,會是日後最好的資源。'],
+  ['理智型:我習慣先分析再決定','I','你的冷靜,會在混亂時成為大家的依靠。'],
+  ['守規則型:我相信流程和原則帶來安全','R','你的穩定,會讓服務對象知道這裡是可靠的。']]},
+ {st:'第 1 站・報到日',t:'第一個案件資料夾',q:'督導把一份厚厚的個案資料交給你:「這位先生,下週你去拜訪。」你會先?',o:[
+  ['逐頁細讀,整理出時間線和重點','I','你列出的時間線,讓督導驚訝:「你發現我們都漏掉的細節了。」'],
+  ['先問前輩:「這個案子要注意什麼?」','C','前輩分享了三個經驗,還順手介紹了一位熟悉他的鄰長。'],
+  ['想像他現在的心情,思考怎麼開口才不嚇到他','L','你還沒見到人,就先替他準備好一個舒服的開場。'],
+  ['先列出他可能需要的補助,準備好立刻申請','A','你把申請表都備齊了,督導笑說:「這麼積極!」'],
+  ['先確認機構流程和表單,一步步照規定來','R','你把流程圖貼在桌前,督導點頭:「做事很扎實。」']]},
+ {st:'第 2 站・初次家訪',t:'門打開了',q:'案主開了門,但雙手抱胸、不太想說話。屋裡有些凌亂。你會?',o:[
+  ['先安靜坐下來,等他想說再說','L','過了十分鐘,他突然說:「其實我已經三天沒跟人講話了。」'],
+  ['環顧屋裡,默默觀察生活狀況','I','你注意到藥袋和過期的帳單,那是下次談話的線索。'],
+  ['聊聊他養的植物、牆上的照片','C','他的眼神亮了起來,話匣子慢慢打開,你也找到了他的人脈。'],
+  ['坦白說明「我可以幫你處理哪些事」','A','他半信半疑地問:「真的嗎?那我可以先問……」'],
+  ['先出示證件,說明來意和保密原則','R','聽完清楚的說明,他的肩膀鬆了些:「那就請進吧。」']]},
+ {st:'第 3 站・下班前',t:'五點五十九分的電話',q:'快下班了,你接到電話:一位案主說今晚沒地方可去。這不是你當天的工作。你會?',o:[
+  ['先在電話裡陪他,讓他冷靜下來','L','他的聲音慢慢不抖了:「謝謝你還在。」'],
+  ['馬上打電話聯絡緊急安置單位','A','你一通接一通地打,最後替他找到一個床位。'],
+  ['問清楚他的狀況,判斷最合適的安排','I','你發現他其實有一位久未聯絡的朋友,比安置所更合適。'],
+  ['找夥伴一起想辦法,有人說他可以陪你去','C','晚上七點,三個人一起把他安頓好。'],
+  ['先對照規定,確認我能做什麼、該通報誰','R','你依程序啟動緊急通報,每一步都留下紀錄,他也有了落腳處。']]},
+ {st:'第 4 站・兩難',t:'「你不能說出去」',q:'案主私下告訴你一個秘密,並請你保密。但這件事可能影響到孩子的安全。你會?',o:[
+  ['認真聽,並告訴他自己的難處,陪他一起面對','L','他哭了,最後主動說:「那我們一起去講吧。」'],
+  ['保護孩子是第一位,依規定通報','A','你堅定地完成通報,也承受了他的怒氣。'],
+  ['先去和督導與同事討論,確認怎麼做最好','C','團隊一起擬定了方案,你不再是一個人扛著。'],
+  ['先釐清事實與風險,再決定行動','I','你整理出明確的證據與風險評估,讓決定有了根據。'],
+  ['對照倫理守則和機構規定,依程序處理','R','守則給了你方向,你知道自己為何這樣決定,也能向他說清楚。']]},
+ {st:'第 5 站・疲憊的夜',t:'連續加班的第七天',q:'你累得說不出話。回到家,你會怎麼對待自己?',o:[
+  ['關燈,獨處一會兒,什麼都不想','L','你睡得很沉。明天,你還能再給別人一次溫柔。'],
+  ['傳訊息找同事吐苦水,互相打氣','C','一句「我懂」,讓你重新有了力氣。'],
+  ['寫下今天的事,整理哪裡可以改進','I','你發現問題不在你,而是流程需要調整。'],
+  ['起身運動,順便想想明天怎麼處理','A','汗流完,你心裡已經有了明天的計畫。'],
+  ['維持固定作息:吃飯、洗澡、準時睡覺','R','規律的生活把你穩穩接住,明天依然有力氣。']]},
+ {st:'第 6 站・半年後',t:'他說:「謝謝你」',q:'半年過去,案主的生活穩定多了。他對你說了謝謝。你心裡想的是?',o:[
+  ['「他願意讓我陪著,就是最大的肯定。」','L','你把那句謝謝,悄悄收進心裡最暖的角落。'],
+  ['「還有更多人需要這樣的幫助,我們要做更多。」','A','你開始整理案例,想寫一份建議書給主管機關。'],
+  ['「是大家一起撐住了他,我也要謝謝大家。」','C','你在團隊群組裡,把這句謝謝傳給每一位夥伴。'],
+  ['「他自己的力量,比我們以為的大得多。」','I','你在筆記本寫下:他的改變,是下一個案子的參考。'],
+  ['「流程都走完了,紀錄要好好留存。」','R','你把結案紀錄一條條補齊,讓下一位接手的人一看就懂。']]}
+];
+const AU=[
+ {n:'侯雯琪',dn:'少年街區',f:'青少年社會工作',job:'天主教善牧社會福利基金會 副執行長',y:'',t:'讓服務對象知道他在你心中有一個特別的位置',s:'https://youtu.be/rn2RNxx0qcg',v:'https://youtu.be/TuscKCtoWsk',c:'#E9A23B',x:80,yy:85},
+ {n:'吳淑玲',dn:'療癒山丘',f:'精神醫療社會工作',job:'衛生福利部嘉南療養院 社會工作科主任',y:'',t:'一切都有最好安排的社工之旅',s:'https://youtu.be/HktuAteIa6s',v:'https://youtu.be/K6bXHZSRB4s',c:'#7A5C9E',x:242,yy:75},
+ {n:'韋珊',dn:'異鄉港口',f:'移工社會工作',job:'新事社會服務中心 社工督導',y:'',t:'在勞工領域中的社工人',s:'https://youtu.be/7T2oK5K2rMY',v:'https://youtu.be/4TeC95N_i4M',c:'#2F8F7B',x:85,yy:205},
+ {n:'林惠芳',dn:'同行社區',f:'身心障礙社會工作',job:'中華民國智障者家長總會 秘書長',y:'',t:'記一段美好但仍需要前行的社工路',s:'https://youtu.be/ABe40TLq5Ng',v:'https://youtu.be/lfdL3M8dbiw',c:'#4A6FA5',x:238,yy:195}];
+const REC={L:0,C:1,R:1,A:2,I:3};
+function auCard(a,rec){return `<div class="au${rec?' rec':''}"><small>${rec?'為你推薦・':''}${a.dn}・${a.f}</small><h3>${a.t}</h3><p>文/${a.n}</p></div>`}
+let back=0,sel=-1,dbc=null,DBM=[],LM=[];
+try{LM=JSON.parse(localStorage.getItem('swm')||'[]')}catch(e){}
+const saveLM=()=>{try{localStorage.setItem('swm',JSON.stringify(LM.slice(0,100)))}catch(e){}};
+const msgsFor=i=>(dbc?DBM:LM).filter(m=>m.d===i);
+function drawMap(){
+  const keep=$('mIn')?$('mIn').value:'';
+  let m=`<svg viewBox="0 0 320 290" role="img" aria-label="社工城市地圖" style="width:100%;display:block"><rect width="320" height="290" rx="18" fill="var(--card)" stroke="var(--line)"/><path d="M0 145 H320 M160 0 V290" stroke="var(--line)" stroke-width="10"/><path d="M0 255 Q80 215 160 245 T320 235" fill="none" stroke="#9CC5D6" stroke-width="14" opacity=".55"/><rect x="18" y="150" width="34" height="22" rx="4" fill="var(--line)"/><rect x="266" y="150" width="34" height="22" rx="4" fill="var(--line)"/><rect x="170" y="20" width="30" height="20" rx="4" fill="var(--line)"/><rect x="118" y="250" width="30" height="20" rx="4" fill="var(--line)"/>`;
+  AU.forEach((a,i)=>{const n=msgsFor(i).length,on=sel<0||sel===i;
+    m+=`<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${a.dn}"><circle cx="${a.x}" cy="${a.yy}" r="${sel===i?32:27}" fill="${a.c}" opacity="${on?1:.5}"/><text x="${a.x}" y="${a.yy+4}" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">${a.dn}</text>${n?`<circle cx="${a.x+24}" cy="${a.yy-22}" r="10" fill="#fff" stroke="${a.c}" stroke-width="2.5"/><text x="${a.x+24}" y="${a.yy-18}" font-size="11" font-weight="700" text-anchor="middle" fill="#1D2B33">${n}</text>`:''}</g>`});
+  $('mapBox').innerHTML=m+'</svg>';
+  document.querySelectorAll('.pin').forEach(g=>{const go=()=>{sel=+g.dataset.i;drawMap();$('dist').scrollIntoView({behavior:'smooth',block:'nearest'})};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  const d=$('dist');
+  if(sel<0){d.innerHTML='<p class="note">點選地圖上的街區開始。圓圈上的數字是訪客留言數。</p>';return}
+  const a=AU[sel];
+  d.innerHTML=`<div class="au"><small>${a.dn}・${a.f}</small><h3>${a.t}</h3><p>文/<b>${a.n}</b></p><p>${a.job}${a.y?'・'+a.y:''}</p><a href="${a.s}" target="_blank" rel="noopener" style="margin-right:8px">看精簡版</a><a href="${a.v}" target="_blank" rel="noopener">看完整版</a></div><h3 style="margin:18px 0 8px;font-size:1.05rem">在${a.dn}留一句話</h3><ul class="ml" id="ml"></ul><div class="mrow"><input type="text" id="mIn" maxlength="60" placeholder="寫給社工,或這個街區的一句話" aria-label="留言"><button id="mSend">送出</button></div><p class="note">${dbc?'留言會顯示給所有看到這張地圖的人。':'目前留言只會存在這支裝置。'}請勿留下姓名以外的個人資料。</p>`;
+  const ul=$('ml');msgsFor(sel).slice(0,30).forEach(x=>{const li=document.createElement('li'),sm=document.createElement('small');sm.textContent=x.name;li.append(sm,document.createTextNode(x.text));ul.appendChild(li)});
+  $('mIn').value=keep;
+  const send=()=>{const text=$('mIn').value.trim();if(!text)return;const msg={d:sel,name:$('nm').value.trim()||'訪客',text,ts:Date.now()};
+    const local=()=>{LM.unshift(msg);saveLM();dbc=null;drawMap()};
+    if(dbc){$('mIn').value='';dbc.add(msg).catch(local)}else{$('mIn').value='';local()}};
+  $('mSend').onclick=send;$('mIn').onkeydown=e=>{if(e.key==='Enter')send()};
+}
+let prevScr=-1;
+function showAu(k){const cur=+document.querySelector('.screen.on').id.slice(1);if(cur!==4)prevScr=cur;sel=k==null?-1:k;drawMap();show(4)}
+(async()=>{try{const db=await claude.use('db');if(!db)return;const c=db.collection('msgs');c.orderBy('ts','desc').limit(200).onSnapshot(sn=>{DBM=sn.docs.map(x=>x.data());dbc=c;if($('s4').classList.contains('on'))drawMap()},()=>{})}catch(e){}})();
+const SH='#F3F6F6',SK='#F2C9A5',HAIR='#3B2B2A',PANT='#4A505A',BZ='#2E4463';
+const ARMS={
+ def:[['M92 152 L84 214',84,220],['M148 152 L156 214',156,220]],
+ L:[['M92 152 L98 198 L118 212',118,214],['M148 152 L142 198 L124 212',124,214]],
+ A:[['M92 152 L80 208',79,214],['M148 152 L176 124 L178 100',178,94]],
+ C:[['M92 152 L56 132',50,128],['M148 152 L184 132',190,128]],
+ I:[['M92 152 L96 198 L126 192',128,192],['M148 152 L162 188 L130 136',128,132]],
+ R:[['M92 152 L90 216',90,222],['M148 152 L150 216',150,222]]};
+const HEAD={def:'translate(0,2)',L:'rotate(-5 120 130)',A:'translate(0,-3)',C:'rotate(5 120 130)',I:'rotate(-4 120 130) translate(2,0)',R:'translate(0,-4)'};
+const SHOE={L:'#EBC07A',A:'#D9534F',C:'#2F8F7B',I:'#2C3E5C',R:'#3A2D4A'};
+function eyes(d){
+ const e='#2b2b2b',st=`stroke="${e}" stroke-width="3" fill="none" stroke-linecap="round"`,br=`stroke="${HAIR}" stroke-width="3.2" fill="none" stroke-linecap="round"`;
+ const two=f=>f(107)+f(133);
+ if(d==='L')return `<path d="M100 98 Q107 90 114 98 M126 98 Q133 90 140 98" ${st}/><circle cx="100" cy="107" r="5" fill="#F4A5A0" opacity=".6"/><circle cx="140" cy="107" r="5" fill="#F4A5A0" opacity=".6"/>`;
+ if(d==='A')return two(x=>`<circle cx="${x}" cy="97" r="4" fill="${e}"/><circle cx="${x+1.3}" cy="95.7" r="1.2" fill="#fff"/>`)+`<path d="M99 86 L115 91 M141 86 L125 91" ${br}/>`;
+ if(d==='C')return two(x=>`<circle cx="${x}" cy="97" r="5" fill="${e}"/><circle cx="${x+1.6}" cy="95.2" r="1.8" fill="#fff"/>`)+`<path d="M100 84 Q107 79 114 84 M126 84 Q133 79 140 84" ${br}/>`;
+ if(d==='I')return two(x=>`<ellipse cx="${x}" cy="98" rx="5" ry="3.3" fill="${e}"/>`)+`<path d="M100 95 H114 M126 95 H140" ${st}/><path d="M99 87 H115 M125 87 H141" ${br}/>`;
+ if(d==='R')return two(x=>`<circle cx="${x}" cy="97" r="3.3" fill="${e}"/>`)+`<path d="M100 88 H114 M126 88 H140" ${br}/>`;
+ return two(x=>`<circle cx="${x}" cy="97" r="3.2" fill="${e}"/>`);
+}
+const OL='stroke="#1D2B33" stroke-width="2" stroke-linejoin="round"';
+function bagBack(d){return d==='A'?`<g ${OL}><rect x="74" y="124" width="92" height="94" rx="20" fill="#B13B38"/><path d="M104 126 Q120 108 136 126" fill="none" stroke="#B13B38" stroke-width="6"/></g>`:''}
+function bagFront(d){const c=COL[d];
+ if(d==='A')return `<g ${OL}><path d="M96 140 L108 140 L108 206 L96 206Z M132 140 L144 140 L144 206 L132 206Z" fill="#8F2D2B"/><rect x="95" y="196" width="14" height="8" rx="2" fill="#F2B84B"/><rect x="131" y="196" width="14" height="8" rx="2" fill="#F2B84B"/></g>`;
+ const strap=`<path d="M88 138 L102 136 L160 212 L146 222Z" fill="${c}"/>`;let b;
+ if(d==='L')b=`<rect x="128" y="204" width="42" height="40" rx="10" fill="#F1D9A6"/><path d="M138 204 Q149 190 160 204" fill="none" stroke="${c}" stroke-width="4"/>`;
+ else if(d==='C')b=`<rect x="128" y="204" width="42" height="40" rx="8" fill="${c}"/><circle cx="138" cy="215" r="4" fill="#fff"/><circle cx="154" cy="228" r="4" fill="#F2B84B"/><circle cx="140" cy="234" r="3.5" fill="#F4A5A0"/>`;
+ else if(d==='I')b=`<rect x="126" y="206" width="46" height="34" rx="5" fill="${c}"/><path d="M126 214 H172" stroke="#1D2B33" stroke-width="2"/><rect x="145" y="211" width="8" height="8" rx="2" fill="#F2B84B"/>`;
+ else b=`<rect x="128" y="204" width="42" height="40" rx="4" fill="${c}"/><rect x="142" y="218" width="14" height="9" rx="2" fill="#fff"/>`;
+ return `<g ${OL}>${strap}${b}</g>`}
+function held(d){return {
+ L:`<rect x="-6" y="-14" width="12" height="28" rx="4" fill="#E9A23B"/><rect x="-5" y="-19" width="10" height="5" rx="2" fill="#8a5a14"/>`,
+ A:`<path d="M-4 -6 L16 -15 L16 15 L-4 6Z" fill="#D9534F"/><rect x="-13" y="-6" width="10" height="12" rx="2" fill="#7a2523"/>`,
+ C:`<rect x="-8" y="-14" width="16" height="28" rx="4" fill="#25343c"/><rect x="-6" y="-11" width="12" height="20" rx="2" fill="#2F8F7B"/>`,
+ I:`<rect x="-11" y="-14" width="22" height="28" rx="2" fill="#4A6FA5"/><path d="M-6 -7 H6 M-6 -2 H6 M-6 3 H2" stroke="#fff" stroke-width="2"/>`,
+ R:`<rect x="-12" y="-14" width="24" height="28" rx="3" fill="#7A5C9E"/><rect x="-7" y="-9" width="14" height="6" rx="1" fill="#fff" opacity=".85"/>`}[d]}
+function neck(d){return {
+ L:`<path d="M98 132 Q120 146 142 132 L144 146 Q120 160 96 146Z" fill="#E9A23B"/><rect x="128" y="142" width="12" height="32" rx="5" fill="#D18A22"/>`,
+ C:`<path d="M120 142 L100 132 L100 152Z M120 142 L140 132 L140 152Z" fill="#2F8F7B"/><circle cx="120" cy="142" r="5" fill="#1d6656"/>`,
+ R:`<path d="M104 134 L120 186 M136 134 L120 186" stroke="#7A5C9E" stroke-width="4"/><rect x="108" y="184" width="24" height="30" rx="3" fill="#fff" stroke="#7A5C9E" stroke-width="2"/><circle cx="120" cy="194" r="5" fill="#7A5C9E"/>`}[d]||''}
+function char(p,g,latest){
+ const P=(k,s)=>`<g class="${latest===k?'pop':''}">${s}</g>`,has=k=>p[k]!=null,ps=p[2]||'def',ar=ARMS[ps];
+ const wide=ps==='A'||ps==='C',lx=wide?96:108,rx=wide?144:132,sc=has(5)?SHOE[p[5]]:'#F4F6F6',cs=has(5)&&p[5]==='C',sr=cs?'#F2B84B':sc;
+ let s=`<svg viewBox="0 0 240 360" class="char" role="img" aria-label="你的社工角色">`;
+ if(has(6))s+=P(6,`<circle cx="120" cy="190" r="125" fill="${COL[p[6]]}" opacity=".28"/><circle cx="120" cy="190" r="92" fill="${COL[p[6]]}" opacity=".22"/><circle cx="34" cy="70" r="5" fill="${COL[p[6]]}"/><circle cx="206" cy="96" r="4" fill="${COL[p[6]]}"/><circle cx="26" cy="250" r="4" fill="${COL[p[6]]}"/><circle cx="212" cy="270" r="6" fill="${COL[p[6]]}"/>`);
+ s+=`<ellipse cx="120" cy="338" rx="62" ry="8" fill="#000" opacity=".12"/>`;
+ if(has(1)&&p[1]==='A')s+=P(1,bagBack('A'));
+ s+=`<path d="M110 226 L${lx} 318 M130 226 L${rx} 318" stroke="${PANT}" stroke-width="22" stroke-linecap="round" fill="none"/>`;
+ s+=P(5,`<ellipse cx="${lx-3}" cy="326" rx="17" ry="9" fill="${sc}" stroke="#1D2B33" stroke-width="2"/>${cs?`<ellipse cx="${lx-9}" cy="326" rx="4" ry="7" fill="#F4A5A0"/>`:''}<ellipse cx="${rx+3}" cy="326" rx="17" ry="9" fill="${sr}" stroke="#1D2B33" stroke-width="2"/>${cs?`<ellipse cx="${rx+9}" cy="326" rx="4" ry="7" fill="#2F8F7B"/>`:''}<rect x="${lx-20}" y="332" width="34" height="4" rx="2" fill="#fff" opacity=".85"/><rect x="${rx-14}" y="332" width="34" height="4" rx="2" fill="#fff" opacity=".85"/>`);
+ s+=`<rect x="88" y="138" width="64" height="94" rx="22" fill="${SH}" stroke="#C3D0D4" stroke-width="2"/><rect x="112" y="118" width="16" height="24" rx="6" fill="${SK}"/>`;
+ if(has(1))s+=P(1,bagFront(p[1]));
+ if(has(4))s+=P(4,`<g transform="translate(120 140) scale(1.25) translate(-120 -140)"><g stroke="#1D2B33" stroke-width="2" stroke-linejoin="round">${neck(p[4])}</g></g>`);
+ if(has(6))s+=P(6,`<circle cx="136" cy="172" r="15" fill="#fff" stroke="${COL[p[6]]}" stroke-width="4"/><text x="136" y="179" font-size="19" text-anchor="middle">${D[p[6]].ic}</text>`);
+ s+=`<g class="${latest===2?'pop':''}">`+ar.map(a=>`<path d="${a[0]}" stroke="#C3D0D4" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${a[0]}" stroke="${SH}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${a[1]}" cy="${a[2]}" r="8" fill="${SK}"/>`).join('')+`</g>`;
+ if(has(3))s+=P(3,`<g transform="translate(${ar[0][1]} ${ar[0][2]}) scale(1.7)"><g stroke="#1D2B33" stroke-width="1.4" stroke-linejoin="round">${held(p[3])}</g></g>`);
+ let h=`<g transform="${HEAD[ps]}">`;
+ if(g==='F')h+=`<path d="M146 96 C176 94 190 128 180 156 C176 168 168 172 163 164 C169 142 163 116 142 108 Z" fill="${HAIR}"/><ellipse cx="148" cy="100" rx="5" ry="8" transform="rotate(35 148 100)" fill="#F4A5A0"/>`;
+ if(g==='N')h+=`<rect x="82" y="60" width="76" height="58" rx="28" fill="${HAIR}"/>`;
+ h+=`<ellipse cx="86" cy="99" rx="5.5" ry="8" fill="${SK}" stroke="#E3B391" stroke-width="1.5"/><ellipse cx="154" cy="99" rx="5.5" ry="8" fill="${SK}" stroke="#E3B391" stroke-width="1.5"/><circle cx="120" cy="96" r="34" fill="${SK}" stroke="#E3B391" stroke-width="1.5"/>`;
+ h+=g==='M'?`<path d="M87 92 Q83 50 120 48 Q157 50 153 92 L149 80 Q130 68 112 74 Q98 78 91 86 Z" fill="${HAIR}"/>`:`<path d="M86 92 Q88 54 120 54 Q152 54 154 92 Q136 72 120 78 Q104 72 86 92Z" fill="${HAIR}"/>`;
+ if(has(4)&&p[4]==='A')h+=P(4,`<path d="M87 78 Q120 64 153 78" stroke="#D9534F" stroke-width="11" fill="none"/>`);
+ h+=P(0,eyes(p[0]));
+ if(has(4)&&p[4]==='I')h+=P(4,`<circle cx="107" cy="97" r="11" fill="none" stroke="#2C3E5C" stroke-width="3"/><circle cx="133" cy="97" r="11" fill="none" stroke="#2C3E5C" stroke-width="3"/><path d="M118 97 H122" stroke="#2C3E5C" stroke-width="3"/>`);
+ h+=`<path d="M120 103 Q123 107 119 108" stroke="#D9A07F" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M104 60 Q107 68 105 74 M126 56 Q128 64 133 70" stroke="#6b5250" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/><path d="M110 115 Q120 122 130 115" stroke="#9a5b4f" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
+ const mc=has(7)?AU[p[7]].c:null;
+ return s+h+(mc?P(7,`<g transform="translate(176 26) scale(1.3) translate(-176 -26)"><rect x="176" y="26" width="46" height="60" rx="7" fill="${mc}"/><rect x="181" y="31" width="36" height="50" rx="4" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><text x="199" y="65" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">師</text></g>`):'')+`</svg>`;
+}
+const $=id=>document.getElementById(id);
+EQ[7]={t:'拜師帖'};
+const MT=['成為孩子心中那個不一樣的大人','你的陪伴和服務是有力量的','遇到的每個困難、促成的每個改變,都是專業的累積','從無到有開創服務,不覺得辛苦'];
+let i=0,sc,log,P,g='N',started=false;
+const KEY='sw2';
+function blank(){sc={L:0,A:0,C:0,I:0,R:0};log=[];P=Array(8).fill(null)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({g,nm:$('nm').value,P,sc,log,st:started}))}catch(e){}}
+function load(){blank();try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.P)&&o.P.length===8){g=o.g||'N';$('nm').value=o.nm||'';P=o.P;sc=o.sc;log=o.log||[];started=!!o.st}}catch(e){}}
+const GN=[['F','女性'],['M','男性'],['N','不指定']];
+function drawSeg(){$('seg').innerHTML=GN.map(x=>`<button aria-pressed="${g===x[0]}" data-g="${x[0]}">${x[1]}</button>`).join('');
+ $('seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{g=b.dataset.g;drawSeg()})}
+function show(n){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id==='s'+n));scrollTo(0,0)}
+const name=()=>$('nm').value.trim()||'新進社工';
+const nextHash=k=>k===0?'zone2-1':k<6?'zone2-'+(k+1):'zone3';
+const nextLbl=k=>k===0?'前往第二區・社工的一天':k<6?'前往下一關':'前往第三區・導師殿堂';
+const HINT='在展場請掃描牆上下一個 QR code;在家或測試可直接按下面的按鈕。';
+function firstTodo(){if(!started)return 'zone1';for(let k=0;k<7;k++)if(P[k]==null)return k===0?'zone1':'zone2-'+k;return P[7]==null?'zone3':'zone4'}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function restartBtn(){const b=document.createElement('button');b.className='go again';b.textContent='重新開始';
+ b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='再按一次,確認清除我的角色';return}
+  blank();started=false;g='N';$('nm').value='';save();drawSeg();go('zone1')};return b}
+function ask(){
+  const q=Q[i];
+  $('path').innerHTML=Q.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('');
+  $('cw').innerHTML=char(P,g,null);
+  $('stage').textContent=i===0?'第一區・報到處':'第二區・'+q.st;$('t').textContent=q.t;$('q').textContent=q.q;
+  $('after').hidden=true;$('opts').hidden=false;$('opts').innerHTML='';
+  q.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o[0];b.onclick=()=>pick(k);$('opts').appendChild(b)});
+}
+function pick(k){
+  if(P[i]!=null)return;
+  const q=Q[i],o=q.o[k],d=o[1];
+  sc[d]+=2;const sec={L:'C',C:'I',I:'A',A:'R',R:'L'}[d];sc[sec]+=0.5*((k+i)%2);
+  P[i]=d;log.push({t:q.t,c:o[0],d,e:EQ[i].t+'・'+EQ[i][d]});save();
+  $('cw').innerHTML=char(P,g,i);
+  $('opts').hidden=true;$('after').hidden=false;
+  $('afterX').textContent=o[2];$('gain').textContent='獲得裝備:'+EQ[i].t+':'+EQ[i][d];
+  $('hint').textContent=HINT;$('next').textContent=nextLbl(i);
+  $('after').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function hash(a){let h=7;a.forEach((v,k)=>h=(h*31+v.charCodeAt(0)+k*7)%100003);return h}
+function rank(){const seed=hash(P.slice(0,7));
+  const r=Object.keys(sc).sort((a,b)=>(sc[b]+((seed*a.charCodeAt(0))%10)/100)-(sc[a]+((seed*b.charCodeAt(0))%10)/100));
+  return {p:r[0],s:r[1],seed}}
+function gate(){
+  $('s6').innerHTML=`<h2>先把前面的關卡完成吧</h2><p class="lead">角色要一關一關慢慢長大。${started?'請回到你還沒完成的那一關。':'請先從第一區報到,創造你的新手社工。'}</p><button class="go" id="gg">${started?'帶我去該去的關卡':'去第一區報到'}</button>`;
+  $('gg').onclick=()=>go(firstTodo());show(6)}
+function done(k){
+  $('s6').innerHTML=`${char(P,g,null)}<h2>${k===0?'第一區完成':'這一關完成了'}</h2><p class="lead">已獲得:${EQ[k].t}・${EQ[k][P[k]]}</p><p class="note">${HINT}</p><button class="go" id="dn">${nextLbl(k)}</button>`;
+  $('s6').querySelector('.char').classList.add('char');
+  $('dn').onclick=()=>go(nextHash(k));$('s6').appendChild(restartBtn());show(6)}
+function mentor(){
+  const {p}=rank(),rec=REC[p];
+  $('s3').innerHTML=`<h2>第三區・導師殿堂</h2><p class="lead">你的養成完成了。在展場看看四位社工人的看板與影片,選一位拜師。你會得到最後一件裝備:拜師帖。</p><div class="reveal">${char(P,g,null)}</div>${AU.map((a,k)=>`<div class="au${k===rec?' rec':''}"><small>${k===rec?'為你推薦・':''}${a.dn}・${a.f}</small><h3>${a.t}</h3><p>文/<b>${a.n}</b>・${a.job}${a.y?'・'+a.y:''}</p><a href="${a.s}" target="_blank" rel="noopener" style="margin-right:8px">看精簡版</a><a href="${a.v}" target="_blank" rel="noopener">看完整版</a><button class="pick" data-k="${k}">拜${a.n}為師</button></div>`).join('')}`;
+  $('s3').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{P[7]=+b.dataset.k;save();go('zone4')});show(3)}
+function cardSvg(){
+  const {p,s}=rank(),a=AU[P[7]],E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const f='font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif"';
+  const ch=char(P,g,null).replace('<svg viewBox="0 0 240 360" class="char"','<svg x="150" y="120" width="300" height="450" viewBox="0 0 240 360"');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><rect width="600" height="900" fill="#E8EEEF"/><rect x="24" y="24" width="552" height="852" rx="28" fill="#F7FAFA" stroke="#C3D0D4" stroke-width="3"/><text x="300" y="80" font-size="22" fill="#52646E" text-anchor="middle" ${f}>新手社工養成計畫</text>${ch}<text x="300" y="630" font-size="24" fill="#52646E" text-anchor="middle" ${f}>${E(name())}的社工形象</text><text x="300" y="690" font-size="46" font-weight="700" fill="#1D2B33" text-anchor="middle" ${f}>${E(D[s].adj+D[p].noun)}</text><text x="300" y="740" font-size="24" fill="#1D2B33" text-anchor="middle" ${f}>主力・${D[p].n}　副力・${D[s].n}</text><text x="300" y="800" font-size="22" fill="#52646E" text-anchor="middle" ${f}>導師:${E(a.n)}(${E(a.dn)})</text><text x="300" y="836" font-size="20" fill="#52646E" text-anchor="middle" ${f}>${E(MT[P[7]])}</text></svg>`}
+function dlCard(btn){
+  const out=$('cardOut'),old=btn.textContent;btn.disabled=true;btn.textContent='產生中…';
+  const fail=()=>{btn.disabled=false;btn.textContent=old;out.hidden=false;out.innerHTML='<p class="note">暫時無法產生圖片,請改用手機截圖,或請現場工作人員協助。</p>'};
+  try{
+   const img=new Image();
+   img.onload=()=>{try{
+    const c=document.createElement('canvas');c.width=1200;c.height=1800;c.getContext('2d').drawImage(img,0,0,1200,1800);
+    const url=c.toDataURL('image/png');
+    out.hidden=false;
+    out.innerHTML='<p class="lead" style="margin:0 0 10px">長按下方圖片,選「加入照片」或「儲存圖片」</p><img src="'+url+'" alt="我的社工形象卡"><p class="note">存好後,請在第四區交給工作人員列印。卡上只有暱稱,沒有個人資料。</p>';
+    btn.disabled=false;btn.textContent='重新產生形象卡';
+    out.scrollIntoView({block:'nearest',behavior:'smooth'});
+    try{c.toBlob(b=>{try{claude.use('downloads').then(d=>{if(d&&b)return d.save({filename:'我的社工形象.png',data:b})}).catch(()=>{})}catch(e){}},'image/png')}catch(e){}
+   }catch(e){fail()}};
+   img.onerror=fail;
+   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardSvg())
+  }catch(e){fail()}}
+function final(){
+  const {p,s}=rank(),tot=Object.values(sc).reduce((a,b)=>a+b,0),a=AU[P[7]];
+  $('s5').innerHTML=`<p class="lead" style="margin-top:0">第四區・形象卡與留言</p><div class="badge">${char(P,g,null)}
+   <div class="who">${name()}的社工形象</div><h2>${D[s].adj}${D[p].noun}</h2>
+   <div class="tags"><span style="background:${D[p].c}">主力・${D[p].n}</span><span style="background:${D[s].c}">副力・${D[s].n}</span></div>
+   <p class="quote">導師:${a.n}(${a.dn})<br>叮嚀:${MT[P[7]]}<br>督導評語:${D[p].sup}</p></div>
+  <button class="go" id="dl">產生並儲存我的形象卡</button>
+  <div id="cardOut" class="cardout" hidden></div>
+  <div class="sec"><h3>你是這樣長成的</h3><p>${D[p].d}同時,「${D[s].n}」的底色讓你${D[s].adj}一面也很鮮明。</p></div>
+  <div class="sec"><h3>你的裝備與養成履歷</h3><ul class="log">${log.map(l=>`<li style="--dot:${COL[l.d]}"><b>${l.t}</b><small>${l.c}</small><small>🎒 ${l.e}</small></li>`).join('')}<li style="--dot:${a.c}"><b>導師殿堂</b><small>拜${a.n}為師</small><small>🎒 拜師帖</small></li></ul></div>
+  <div class="sec"><h3>給你的小提醒</h3><p>${D[p].tip}</p></div>
+  <div class="sec bars"><h3>五種力量的比例</h3>${['L','A','C','I','R'].map(k=>`<div><b>${D[k].n}</b><s style="background:${D[k].c};width:${Math.max(4,sc[k]/tot*100*1.6)}%"></s></div>`).join('')}</div>
+  <p class="note" style="margin-top:20px">叮嚀是依人物誌的介紹整理的文字,並非作者的原話。</p>
+  <button class="go again" id="mp">社工城市地圖與留言</button>`;
+  $('dl').onclick=()=>dlCard($('dl'));
+  $('mp').onclick=()=>showAu(P[7]);
+  $('s5').appendChild(restartBtn());show(5)}
+function route(){
+  const h=location.hash.slice(1)||'zone1',m=h.match(/^zone2-([1-6])$/);
+  if(h==='zone1'){if(!started){show(0);return}if(P[0]==null){i=0;ask();show(2);return}done(0);return}
+  if(m){const k=+m[1];if(!started||P.slice(0,k).some(x=>x==null)){gate();return}if(P[k]!=null){done(k);return}i=k;ask();show(2);return}
+  if(h==='zone3'){if(!started||P.slice(0,7).some(x=>x==null)){gate();return}mentor();return}
+  if(h==='zone4'){if(!started||P[7]==null){gate();return}final();return}
+  show(started?6:0);if(started)gate()}
+$('make').onclick=()=>{blank();started=true;save();$('rv').innerHTML=char(P,g,null);$('rvT').textContent=name()+',新進社工報到!';show(1)};
+$('begin').onclick=()=>go('zone1');
+$('next').onclick=()=>go(nextHash(i));
+$('toAu').onclick=()=>showAu();
+const backFn=()=>{if(prevScr>=0&&prevScr!==4)show(prevScr);else route()};$('auBack').onclick=backFn;$('auBack0').onclick=backFn;
+$('nm').addEventListener('change',save);
+addEventListener('hashchange',route);
+load();drawSeg();route();
+</script>
+</body>
+</html>
